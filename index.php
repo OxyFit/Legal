@@ -434,16 +434,18 @@ $next = ($idx !== false && isset($slugs[$idx + 1])) ? $slugs[$idx + 1] : null;
         <h4>Product</h4>
         <ul role="list">
           <li><a href="<?= oxyLegalE($siteUrl) ?>">Home</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/product">Product overview</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/features">Features</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/services">Services</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing">Pricing</a></li>
-          <li><a href="<?= oxyLegalE($docsUrl) ?>">Documentation</a></li>
-          <li><a href="<?= oxyLegalE((string)($domain['demoUrl'] ?? 'https://demo.oxyfit.app')) ?>" target="_blank" rel="noopener">Live Demo</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Explore</h4>
         <ul role="list">
-          <li><a href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/about">About</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/faq">FAQ</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/bugs">Bug Tracker</a></li>
         </ul>
       </div>
@@ -454,6 +456,8 @@ $next = ($idx !== false && isset($slugs[$idx + 1])) ? $slugs[$idx + 1] : null;
           <li><a href="<?= oxyLegalE($docsUrl) ?>/release-compatibility">Compatibility matrix</a></li>
           <li><a href="<?= oxyLegalE($base) ?>/#revisions">Policy revision history</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing#calculator">Branch calculator</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing#faq">Pricing FAQ</a></li>
+          <li><a href="<?= oxyLegalE((string)($domain['demoUrl'] ?? 'https://demo.oxyfit.app')) ?>" target="_blank" rel="noopener">Live Demo</a></li>
         </ul>
       </div>
     </div>
