@@ -4,6 +4,8 @@
  * All policies are publication-ready drafts and require legal review before publication.
  */
 return [
+    'siteVersion' => '1.1.0',
+    'ecosystemRelease' => '2026.12.27',
     'version' => '1.0',
     'effectiveDate' => '2026-12-27',
     'lastUpdated' => '2026-12-27',

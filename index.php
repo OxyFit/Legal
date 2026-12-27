@@ -276,19 +276,24 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
 </head>
 <body>
   <a class="skip-link" href="#legal-main">Skip to content</a>
-  <header class="legal-header no-print">
-    <div class="legal-container legal-header-row">
+  <header class="site-header legal-header no-print">
+    <div class="container header-row legal-header-row">
       <button type="button" class="legal-menu-btn" data-legal-menu aria-controls="legal-sidebar" aria-expanded="false" aria-label="Open legal navigation"><span class="material-symbols-outlined">menu</span></button>
-      <a class="legal-brand" href="<?= oxyLegalE($base) ?>/">
-        <img src="<?= oxyLegalE($base) ?>/assets/img/oxyfit-logo.png" alt="OxyFit" class="legal-logo">
+      <a class="brand legal-brand" href="<?= oxyLegalE($base) ?>/">
+        <img src="<?= oxyLegalE($base) ?>/assets/img/oxyfit-logo.png" alt="OxyFit" class="brand-logo legal-logo">
         <span class="legal-brand-text">Legal</span>
       </a>
-      <nav class="legal-header-nav" aria-label="Primary">
-        <a class="legal-header-link" href="<?= oxyLegalE($siteUrl) ?>">Product website</a>
-        <a class="legal-header-link" href="<?= oxyLegalE($docsUrl) ?>">Documentation</a>
-        <a class="legal-header-link" href="<?= oxyLegalE($base) ?>/contact">Legal enquiries</a>
-        <span class="legal-version-badge" title="Current policy version">v<?= oxyLegalE($policyVersion) ?></span>
+      <nav class="main-nav legal-main-nav" aria-label="Main">
+        <ul class="nav-list" role="list">
+          <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/about">About</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/bugs">Bug Tracker</a></li>
+        </ul>
       </nav>
+      <div class="header-actions legal-header-actions">
+        <span class="legal-version-badge" title="Current policy set version">Policy v<?= oxyLegalE($policyVersion) ?></span>
+        <a class="btn btn-demo btn-sm legal-demo-btn" href="<?= oxyLegalE((string)($domain['demoUrl'] ?? 'https://demo.oxyfit.app')) ?>" target="_blank" rel="noopener">Live Demo</a>
+      </div>
     </div>
   </header>
 
@@ -304,9 +309,9 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
         </ul>
       </nav>
       <div class="legal-sidebar-foot">
-        <p>OxyFit is a product of<br><strong><?= oxyLegalE($company['legalName'] ?? 'CONZEX GLOBAL PRIVATE LIMITED') ?></strong></p>
-        <p>CIN: <?= oxyLegalE($company['cin'] ?? 'U62090PN2024PTC233073') ?></p>
         <a href="mailto:<?= oxyLegalE($contactEmail) ?>"><span class="material-symbols-outlined">mail</span><?= oxyLegalE($contactEmail) ?></a>
+        <a href="<?= oxyLegalE($docsUrl) ?>"><span class="material-symbols-outlined">menu_book</span>Documentation</a>
+        <a href="<?= oxyLegalE($siteUrl) ?>/contact"><span class="material-symbols-outlined">support_agent</span>Contact &amp; support</a>
       </div>
     </aside>
 
@@ -322,7 +327,7 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
       <div class="legal-hero">
         <span class="legal-eyebrow"><span class="material-symbols-outlined">balance</span> OxyFit Legal</span>
         <h1>Policies, terms and legal information</h1>
-        <p>This site brings together OxyFit's product policies, subscription terms and security information. OxyFit is a fitness and business management product of <?= oxyLegalE($company['legalName'] ?? 'CONZEX GLOBAL PRIVATE LIMITED') ?> (CIN <?= oxyLegalE($company['cin'] ?? 'U62090PN2024PTC233073') ?>).</p>
+        <p>This site brings together OxyFit's product policies, subscription terms and security information for subscribing businesses, members and website visitors.</p>
         <div class="legal-meta-row">
           <span class="legal-chip">Version <?= oxyLegalE($policyVersion) ?></span>
           <span class="legal-chip">Last updated <?= oxyLegalE($lastUpdated) ?></span>
@@ -363,13 +368,6 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
         </div>
       </section>
 
-      <section class="legal-company-card">
-        <span class="legal-eyebrow">Ownership &amp; corporate details</span>
-        <h2>A product of <?= oxyLegalE($company['legalName'] ?? 'CONZEX GLOBAL PRIVATE LIMITED') ?></h2>
-        <p>OxyFit is a fitness and business management product of <?= oxyLegalE($company['legalName'] ?? 'CONZEX GLOBAL PRIVATE LIMITED') ?>.</p>
-        <p class="legal-company-meta"><strong>CIN: <?= oxyLegalE($company['cin'] ?? 'U62090PN2024PTC233073') ?></strong> · <a href="<?= oxyLegalE($company['website'] ?? 'https://www.conzex.com') ?>" target="_blank" rel="noopener">www.conzex.com</a></p>
-        <p class="legal-company-links">Company legal pages: <a href="https://www.conzex.com/legal/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://www.conzex.com/legal/terms" target="_blank" rel="noopener">Terms</a> · <a href="https://www.conzex.com/legal/cookies" target="_blank" rel="noopener">Cookies</a></p>
-      </section>
 <?php elseif ($policy): ?>
       <nav class="legal-breadcrumbs no-print" aria-label="Breadcrumb">
         <a href="<?= oxyLegalE($base) ?>/">Legal</a><span class="material-symbols-outlined">chevron_right</span><span aria-current="page"><?= oxyLegalE($policy['title']) ?></span>
@@ -425,19 +423,49 @@ $next = ($idx !== false && isset($slugs[$idx + 1])) ? $slugs[$idx + 1] : null;
     </main>
   </div>
 
-  <footer class="legal-footer no-print">
-    <div class="legal-container legal-footer-owner">
-      <p>OxyFit is a fitness and business management product of <a href="https://www.conzex.com" target="_blank" rel="noopener">CONZEX GLOBAL PRIVATE LIMITED</a>. <span>CIN: U62090PN2024PTC233073</span></p>
+  <footer class="site-footer legal-footer no-print">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="<?= oxyLegalE($base) ?>/assets/img/oxyfit-logo.png" alt="OxyFit" class="footer-logo">
+        <p>Membership management software for gyms, studios and sports academies.</p>
+        <a href="mailto:<?= oxyLegalE($contactEmail) ?>" class="footer-contact"><span class="material-symbols-outlined">mail</span><?= oxyLegalE($contactEmail) ?></a>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul role="list">
+          <li><a href="<?= oxyLegalE($siteUrl) ?>">Home</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing">Pricing</a></li>
+          <li><a href="<?= oxyLegalE($docsUrl) ?>">Documentation</a></li>
+          <li><a href="<?= oxyLegalE((string)($domain['demoUrl'] ?? 'https://demo.oxyfit.app')) ?>" target="_blank" rel="noopener">Live Demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul role="list">
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/about">About</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/bugs">Bug Tracker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul role="list">
+          <li><a href="<?= oxyLegalE($docsUrl) ?>">Documentation</a></li>
+          <li><a href="<?= oxyLegalE($docsUrl) ?>/release-compatibility">Compatibility matrix</a></li>
+          <li><a href="<?= oxyLegalE($base) ?>/#revisions">Policy revision history</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing#calculator">Branch calculator</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="legal-container legal-footer-row">
-      <p>&copy; <?= date('Y') ?> OxyFit Legal · Version <?= oxyLegalE($policyVersion) ?> · Last updated <?= oxyLegalE($lastUpdated) ?></p>
-      <nav aria-label="Footer">
-        <a href="<?= oxyLegalE($siteUrl) ?>">Website</a>
-        <a href="<?= oxyLegalE($docsUrl) ?>">Docs</a>
-        <a href="<?= oxyLegalE($base) ?>/privacy">Privacy</a>
-        <a href="<?= oxyLegalE($base) ?>/terms">Terms</a>
-        <a href="<?= oxyLegalE($base) ?>/cookies">Cookies</a>
-        <a href="<?= oxyLegalE($base) ?>/contact">Contact</a>
+    <div class="container footer-bottom">
+      <div class="footer-legal">
+        <p>© 2026 CONZEX. All rights reserved. Use of this site signifies your acceptance of CONZEX's terms and privacy practices. CONZEX is a brand of CONZEX GLOBAL PRIVATE LIMITED. All other trademarks remain the property of their respective owners.</p>
+        <p class="footer-cin">CIN: U62090PN2024PTC233073</p>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal">
+        <a href="<?= oxyLegalE($legalUrl) ?>/terms">Terms</a>
+        <a href="<?= oxyLegalE($legalUrl) ?>/privacy">Privacy</a>
+        <a href="<?= oxyLegalE($legalUrl) ?>/cookies">Cookies</a>
       </nav>
     </div>
   </footer>
