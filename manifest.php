@@ -6,7 +6,7 @@
 return [
     'siteVersion' => '2.1.0',
     'ecosystemRelease' => '2026.12.27',
-    'version' => '1.0',
+    'version' => '2.1.0',
     'effectiveDate' => '2026-12-27',
     'lastUpdated' => '2026-12-27',
     'reviewStatus' => 'Draft for legal review — not yet approved for final publication',
@@ -20,7 +20,7 @@ return [
         'contactEmail' => 'enquiry@oxyfit.org',
     ],
     'revisions' => [
-        ['version' => '1.0', 'date' => '2026-12-27', 'status' => 'Draft for legal review', 'summary' => 'Initial OxyFit-specific policy set prepared for legal review.'],
+        ['version' => '2.1.0', 'date' => '2026-12-27', 'status' => 'Draft for legal review', 'summary' => 'OxyFit-specific policy set aligned with the 2.1.0 software release and prepared for legal review.'],
     ],
     'policies' => [
         'privacy' => [

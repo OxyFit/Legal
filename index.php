@@ -100,13 +100,14 @@ if (!in_array($requestHost, $domain['localHosts'], true)) {
 }
 
 $siteUrl = rtrim((string)($domain['publicUrl'] ?? 'https://www.oxyfit.org'), '/');
+$contactUrl = 'https://www.oxyfit.org/contact';
 $docsUrl = rtrim((string)($domain['docsUrl'] ?? 'https://docs.oxyfit.org'), '/');
 $legalUrl = rtrim((string)($domain['legalUrl'] ?? 'https://legal.oxyfit.org'), '/');
 $canonicalBase = $legalUrl;
 $contactEmail = (string)($company['contactEmail'] ?? ($domain['enquiryEmail'] ?? 'enquiry@oxyfit.org'));
 if (!filter_var($contactEmail, FILTER_VALIDATE_EMAIL)) $contactEmail = 'enquiry@oxyfit.org';
 $appTitle = 'OxyFit';
-$policyVersion = (string)($manifest['version'] ?? '1.0');
+$policyVersion = (string)($manifest['version'] ?? '2.1.0');
 $effectiveDate = (string)($manifest['effectiveDate'] ?? '');
 $lastUpdated = (string)($manifest['lastUpdated'] ?? $effectiveDate);
 $reviewStatus = (string)($manifest['reviewStatus'] ?? 'Draft for legal review');
@@ -150,6 +151,7 @@ function oxyLegalInline(string $text, string $base, string $siteUrl, string $doc
         if (preg_match('#^javascript:#i', $url)) return '';
         if (strpos($url, '/') === 0) return $url;
         if (preg_match('/\.md$/i', $url)) $url = preg_replace('/\.md$/i', '', $url);
+        if ($url === 'contact') return 'https://www.oxyfit.org/contact';
         if (isset($GLOBALS['policies'][$url])) return $base . '/' . $url;
         if (strpos($url, 'docs/') === 0) return $docsUrl . '/' . substr($url, 5);
         return $siteUrl . '/' . $url;
@@ -285,14 +287,14 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
       </a>
       <nav class="main-nav legal-main-nav" aria-label="Main">
         <ul class="nav-list" role="list">
-          <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($contactUrl) ?>">Contact</a></li>
           <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/about">About</a></li>
           <li class="nav-item"><a class="nav-trigger" href="<?= oxyLegalE($siteUrl) ?>/bugs">Bug Tracker</a></li>
         </ul>
       </nav>
       <div class="header-actions legal-header-actions">
         <span class="legal-version-badge" title="Current policy set version">Policy v<?= oxyLegalE($policyVersion) ?></span>
-        <a class="btn btn-demo btn-sm legal-demo-btn" href="<?= oxyLegalE((string)($domain['demoUrl'] ?? 'https://demo.oxyfit.app')) ?>" target="_blank" rel="noopener">Live Demo</a>
+        <a class="btn btn-demo btn-sm legal-demo-btn" href="<?= oxyLegalE($contactUrl) ?>">Contact Us</a>
       </div>
     </div>
   </header>
@@ -311,7 +313,7 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
       <div class="legal-sidebar-foot">
         <a href="mailto:<?= oxyLegalE($contactEmail) ?>"><span class="material-symbols-outlined">mail</span><?= oxyLegalE($contactEmail) ?></a>
         <a href="<?= oxyLegalE($docsUrl) ?>"><span class="material-symbols-outlined">menu_book</span>Documentation</a>
-        <a href="<?= oxyLegalE($siteUrl) ?>/contact"><span class="material-symbols-outlined">support_agent</span>Contact &amp; support</a>
+        <a href="<?= oxyLegalE($contactUrl) ?>"><span class="material-symbols-outlined">support_agent</span>Contact &amp; support</a>
       </div>
     </aside>
 
@@ -385,7 +387,7 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
           </dl>
           <div class="legal-article-actions no-print">
             <button type="button" class="legal-btn legal-btn-ghost" data-legal-print><span class="material-symbols-outlined">print</span> Print or save as PDF</button>
-            <a class="legal-text-link" href="<?= oxyLegalE($siteUrl) ?>/contact">Contact OxyFit</a>
+            <a class="legal-text-link" href="<?= oxyLegalE($contactUrl) ?>">Contact OxyFit</a>
           </div>
         </header>
         <div class="legal-review-banner legal-review-banner-compact" role="note">
@@ -406,7 +408,7 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
 <?php endif; ?>
         </div>
         <footer class="legal-article-foot">
-          <p>Questions about this policy? Visit <a href="<?= oxyLegalE($base) ?>/contact">Contact &amp; Legal Enquiries</a>.</p>
+          <p>Questions about this policy? Visit <a href="<?= oxyLegalE($contactUrl) ?>">Contact &amp; Legal Enquiries</a>.</p>
           <div class="legal-pager no-print">
 <?php
 $slugs = array_keys($policies);
@@ -445,7 +447,7 @@ $next = ($idx !== false && isset($slugs[$idx + 1])) ? $slugs[$idx + 1] : null;
         <ul role="list">
           <li><a href="<?= oxyLegalE($siteUrl) ?>/about">About</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/faq">FAQ</a></li>
-          <li><a href="<?= oxyLegalE($siteUrl) ?>/contact">Contact</a></li>
+          <li><a href="<?= oxyLegalE($contactUrl) ?>">Contact</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/bugs">Bug Tracker</a></li>
         </ul>
       </div>

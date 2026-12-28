@@ -5,15 +5,15 @@
   "ecosystemRelease": "2026.12.27",
   "releaseDate": "2026-12-27",
   "status": "Current",
-  "policyVersion": "1.0",
+  "policyVersion": "2.1.0",
   "policyEffectiveDate": "2026-12-27",
-  "policyReviewStatus": "Draft for legal review \u2014 not yet approved for final publication",
+  "policyReviewStatus": "Draft for legal review — not yet approved for final publication",
   "compatibility": {
     "core": "2.1.0",
     "public": "2.1.0",
     "docs": "2.1.0",
     "legalSite": "2.1.0",
-    "legalPolicy": "1.0"
+    "legalPolicy": "2.1.0"
   },
   "previousRelease": {
     "version": "1.0.0",
