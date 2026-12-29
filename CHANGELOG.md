@@ -9,6 +9,7 @@ Repository: https://github.com/OxyFit/Legal — site versioning is independent f
 - Removed duplicate ownership/CIN blocks from the sidebar, home hero and body; exact CONZEX copyright wording and CIN now appear only in the footer copyright section.
 - Renamed the Legal header CTA to Contact Us and resolved all Contact links to https://www.oxyfit.org/contact.
 - Added Documentation link and compatibility evidence; preserved all separate policy URLs, revision history, print action and draft legal-review notices.
+- Replaced Legal logos, icons and favicons with the new OxyFit Brandkit assets (light/dark logo variants, SVG/PNG, app icon and ICO).
 - Policy content still requires qualified legal review before publication; draft notices remain in place.
 
 ## [1.0.0] — 2026-12-25 — Ecosystem release 2026.12.25 — Policy set 2.1.0
