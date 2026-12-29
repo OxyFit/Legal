@@ -456,6 +456,7 @@ $next = ($idx !== false && isset($slugs[$idx + 1])) ? $slugs[$idx + 1] : null;
         <ul role="list">
           <li><a href="<?= oxyLegalE($docsUrl) ?>">Documentation</a></li>
           <li><a href="<?= oxyLegalE($docsUrl) ?>/release-compatibility">Compatibility matrix</a></li>
+          <li><a href="<?= oxyLegalE($siteUrl) ?>/branding">Brand kit</a></li>
           <li><a href="<?= oxyLegalE($base) ?>/#revisions">Policy revision history</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing#calculator">Branch calculator</a></li>
           <li><a href="<?= oxyLegalE($siteUrl) ?>/pricing#faq">Pricing FAQ</a></li>
