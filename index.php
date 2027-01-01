@@ -6,6 +6,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/_alert_client.php';
+oxyfitAlertClientInstall('legal');
 $manifest = require __DIR__ . '/manifest.php';
 $policies = $manifest['policies'] ?? [];
 $company = $manifest['company'] ?? [];
