@@ -275,6 +275,7 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0">
+  <link rel="stylesheet" href="<?= oxyLegalE($base) ?>/assets/oxyfit-tokens.css">
   <link rel="stylesheet" href="<?= oxyLegalE($base) ?>/assets/legal.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -373,9 +374,6 @@ $revisions = is_array($manifest['revisions'] ?? null) ? $manifest['revisions'] :
       </section>
 
 <?php elseif ($policy): ?>
-      <nav class="legal-breadcrumbs no-print" aria-label="Breadcrumb">
-        <a href="<?= oxyLegalE($base) ?>/">Legal</a><span class="material-symbols-outlined">chevron_right</span><span aria-current="page"><?= oxyLegalE($policy['title']) ?></span>
-      </nav>
       <article class="legal-article">
         <header class="legal-article-head">
           <span class="legal-eyebrow"><span class="material-symbols-outlined"><?= oxyLegalE($policy['icon'] ?? 'description') ?></span> OxyFit policy</span>
