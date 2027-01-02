@@ -2,6 +2,9 @@
 
 Repository: https://github.com/OxyFit/Legal — site versioning is independent from legal policy versions.
 
+## [Unreleased]
+- Synced the shared domain configuration helper with Core/Public/Docs: Application Base URL validation accepts concrete HTTPS public tenant subdomains `https://<subdomain>.oxyfit.app` while continuing to reject apex, nested, non-HTTPS, malformed, literal `*` and reserved-label hosts. Policy content and draft notices are unchanged.
+
 ## [2.1.0] — 2026-12-27 — Ecosystem release 2026.12.27 — Policy set 2.1.0
 - Aligned the Legal site software version and the displayed policy-set version with Core, Public and Docs (`2.1.0`); policies remain drafts pending qualified legal review.
 - Rebuilt header/footer to match Public design language; header contains only Contact/About/Bug Tracker plus policy version badge.
